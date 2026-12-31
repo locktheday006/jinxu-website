@@ -1,21 +1,5 @@
 [
   {
-    "id": "spotify-premium",
-    "name": "Spotify Premium",
-    "category": "Streaming",
-    "description": "Dengarkan musik favorit tanpa gangguan dengan Spotify Premium.",
-    "image": "",
-    "featured": true,
-    "published": true,
-    "packages": [
-      {
-        "name": "1 Bulan",
-        "price": 30000,
-        "note": "Paket contoh"
-      }
-    ]
-  },
-  {
     "id": "canva-pro",
     "name": "Canva Pro",
     "category": "Produktivitas",
