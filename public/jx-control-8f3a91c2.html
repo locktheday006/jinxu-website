@@ -1,0 +1,78 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090a0d"><title>Admin — JINXU DIGITAL</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#090a0d;--panel:#13161b;--line:rgba(255,255,255,.1);--text:#f4f3ef;--muted:#9ba0a9;--gold:#d3b77e}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,rgba(170,135,75,.12),transparent 35%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}header{border-bottom:1px solid var(--line);padding:18px 0}.head{display:flex;justify-content:space-between;align-items:center;gap:15px}.logo{width:175px}.muted{color:var(--muted);font-size:13px}.btn{background:linear-gradient(135deg,#e8d7b0,#b18e53);color:#17130c;border:0;padding:12px 16px;border-radius:10px;font-weight:700;cursor:pointer}.btn.alt{background:#20242b;color:#eee;border:1px solid var(--line)}.btn.danger{background:#4b2527;color:#ffb9bd}.main{padding:35px 0 70px}.panel{background:linear-gradient(145deg,#171a20,#111318);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}.login{max-width:430px;margin:9vh auto}.login h1{font:800 26px Manrope;margin:8px 0}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;color:#b8bdc5}.field input,.field textarea,.field select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#0d0f13;color:#f4f3ef;outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#b9965b}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}h1,h2{font-family:Manrope}.productrow{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}.thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#292d33}.grow{flex:1}.productrow strong{display:block}.actions{display:flex;gap:7px}.small{font-size:11px;color:var(--muted)}.hidden{display:none!important}.packageLine{display:grid;grid-template-columns:1fr 130px 1fr auto;gap:8px;margin:8px 0}.packageLine input{min-width:0;padding:10px;border:1px solid var(--line);background:#0d0f13;color:#fff;border-radius:8px}.notice{padding:12px;border:1px solid rgba(211,183,126,.25);background:rgba(211,183,126,.08);border-radius:10px;color:#ddc99f;font-size:12px;line-height:1.6}.error{color:#ff9b9b;font-size:12px}.success{color:#a7ddb7;font-size:12px}@media(max-width:620px){.packageLine{grid-template-columns:1fr 1fr}.head .muted{display:none}.productrow{align-items:flex-start}.actions{flex-direction:column}.panel{padding:16px}}
+</style></head><body><header><div class="wrap head"><a href="/"><img class="logo" src="/assets/jinxu-logo.svg" alt="JINXU DIGITAL"></a><span class="muted">ADMIN CONTROL CENTER</span></div></header><main class="wrap main">
+<section id="loginPanel" class="panel login"><div class="small" style="letter-spacing:2px;color:var(--gold)">SECURE ACCESS</div><h1>Admin sign in</h1><p class="muted">Masuk untuk mengelola katalog JINXU DIGITAL.</p><form id="loginForm"><div class="field"><label>Password admin</label><input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan password admin"></div><button class="btn" style="width:100%">Masuk dashboard ↗</button><p id="loginMsg" class="error"></p></form></section>
+<section id="dashboard" class="hidden"><div class="toolbar"><div><div class="small" style="letter-spacing:2px;color:var(--gold)">OVERVIEW</div><h1 style="margin:8px 0">Kelola katalog</h1><div class="muted">Perubahan disimpan langsung ke repository GitHub.</div></div><div class="row" style="flex:0 0 auto"><button class="btn" id="addBtn">＋ Produk baru</button><button class="btn alt" id="logoutBtn">Keluar</button></div></div>
+<div class="panel"><div class="toolbar"><h2 style="margin:0;font-size:18px">Daftar produk</h2><span class="muted" id="count"></span></div><div id="productList"></div></div>
+<div class="panel"><h2 style="margin-top:0;font-size:18px">Pengaturan toko</h2><form id="settingsForm"><div class="field"><label>Tagline</label><input id="tagline"></div><div class="row"><div class="field"><label>WhatsApp (format 62...)</label><input id="whatsapp" placeholder="628..."></div><div class="field"><label>Telegram username (tanpa @)</label><input id="telegram" placeholder="username"></div></div><div class="field"><label>Judul hero</label><input id="heroTitle"></div><div class="field"><label>Deskripsi hero</label><textarea id="heroText"></textarea></div><div class="field"><label>Pengumuman/banner singkat</label><input id="announcement"></div><button class="btn">Simpan pengaturan</button><span id="settingsMsg" class="small"></span></form></div>
+</section>
+<section id="editor" class="panel hidden"><div class="toolbar"><h2 id="editorTitle" style="margin:0">Produk baru</h2><button class="btn alt" id="cancelEdit">Tutup</button></div><form id="productForm"><input id="pid" type="hidden"><div class="row"><div class="field"><label>Nama produk</label><input id="name" required></div><div class="field"><label>Kategori</label><input id="category" placeholder="Streaming, Produktivitas..." required></div></div><div class="field"><label>Deskripsi</label><textarea id="description"></textarea></div><div class="field"><label>Foto produk (upload JPG/PNG/WebP, maks. 1.5 MB)</label><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"><input id="image" placeholder="Atau masukkan URL foto"></div><div class="notice">Foto yang diunggah akan disimpan di repository GitHub. Untuk menjaga performa, gunakan gambar terkompresi maksimal 1.5 MB.</div><div style="margin:20px 0"><div class="toolbar"><strong>Pilihan paket dan harga</strong><button type="button" class="btn alt" id="addPackage">＋ Paket</button></div><div id="packages"></div></div><div class="row"><label class="muted"><input type="checkbox" id="featured"> Produk pilihan</label><label class="muted"><input type="checkbox" id="published" checked> Tampilkan di toko</label></div><p id="saveMsg" class="small"></p><div class="row" style="margin-top:18px"><button class="btn">Simpan produk</button><button type="button" class="btn danger" id="deleteBtn">Hapus produk</button></div></form></section>
+</main><script>
+let products=[],settings={},editingImage="";const $=id=>document.getElementById(id);const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID");async function api(path,opts={}){
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),60000);
+ try{
+  const r=await fetch("/api"+path,{...opts,signal:controller.signal,headers:{"Content-Type":"application/json",...(opts.headers||{})}});
+  let d={};try{d=await r.json()}catch{}
+  if(!r.ok)throw new Error(d.error||`Permintaan gagal (HTTP ${r.status})`);
+  return d;
+ }catch(err){
+  if(err.name==="AbortError")throw new Error("Server terlalu lama merespons (lebih dari 60 detik). Coba lagi. Jika sedang upload foto, periksa ukuran dan koneksi internet.");
+  throw err;
+ }finally{clearTimeout(timeout)}
+}
+function msg(id,text,cls=""){const el=$(id);el.textContent=text;el.className=cls}
+async function load(){try{const d=await api("/admin/data");products=d.products||[];settings=d.settings||{};showDashboard()}catch(e){$("loginPanel").classList.remove("hidden")}}
+function showDashboard(){$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("editor").classList.add("hidden");renderList();$("tagline").value=settings.tagline||"";$("whatsapp").value=settings.whatsapp||"";$("telegram").value=settings.telegram||"";$("heroTitle").value=settings.heroTitle||"";$("heroText").value=settings.heroText||"";$("announcement").value=settings.announcement||""}
+function renderList(){$("count").textContent=products.length+" produk";$("productList").innerHTML=products.map(p=>`<div class="productrow"><img class="thumb" src="${p.image||"/assets/jinxu-logo.svg"}"><div class="grow"><strong>${esc(p.name)}</strong><span class="small">${esc(p.category)} · ${p.published===false?"Disembunyikan":"Dipublikasikan"} · ${(p.packages||[]).length} paket</span></div><div class="actions"><button class="btn alt" data-edit="${esc(p.id)}">Edit</button></div></div>`).join("")||'<p class="muted">Belum ada produk.</p>';document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>edit(b.dataset.edit))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function packageRow(p={name:"",price:0,note:""}){const el=document.createElement("div");el.className="packageLine";el.innerHTML=`<input class="pname" placeholder="Nama paket" value="${esc(p.name)}"><input class="pprice" type="number" min="0" placeholder="Harga (Rp)" value="${Number(p.price)||""}"><input class="pnote" placeholder="Catatan opsional" value="${esc(p.note||"")}"><button type="button" class="btn danger">×</button>`;el.querySelector("button").onclick=()=>el.remove();$("packages").append(el)}
+function edit(id){const p=products.find(x=>x.id===id);$("editorTitle").textContent=p?"Edit produk":"Produk baru";$("pid").value=p?.id||"";$("name").value=p?.name||"";$("category").value=p?.category||"";$("description").value=p?.description||"";$("image").value=p?.image||"";editingImage=p?.image||"";$("featured").checked=!!p?.featured;$("published").checked=p?.published!==false;$("photo").value="";$("packages").innerHTML="";(p?.packages||[]).forEach(packageRow);if(!p?.packages?.length)packageRow();$("deleteBtn").classList.toggle("hidden",!p);$("dashboard").classList.add("hidden");$("editor").classList.remove("hidden")}
+$("loginForm").onsubmit=async e=>{e.preventDefault();msg("loginMsg","Memeriksa akses...");try{await api("/admin/login",{method:"POST",body:JSON.stringify({password:$("password").value})});await load()}catch(err){msg("loginMsg",err.message)}};
+$("logoutBtn").onclick=async()=>{try{await api("/admin/logout",{method:"POST"})}catch{}location.reload()};$("addBtn").onclick=()=>edit(null);$("cancelEdit").onclick=()=>showDashboard();$("addPackage").onclick=()=>packageRow();
+$("productForm").onsubmit=async e=>{
+ e.preventDefault();
+ const saveButton=$("productForm").querySelector('button.btn:not([type="button"])');
+ if(saveButton?.disabled)return;
+ if(saveButton){saveButton.disabled=true;saveButton.textContent="Memproses...";}
+ try{
+  let image=$("image").value.trim()||editingImage;
+  const f=$("photo").files[0];
+  if(f){
+   if(f.size>1.5*1024*1024)throw new Error("Ukuran foto melebihi 1.5 MB. Kompres foto lalu coba lagi.");
+   msg("saveMsg","1/2 Mengunggah foto produk...");
+   const data=await new Promise((res,rej)=>{
+    const rd=new FileReader();
+    rd.onload=()=>res(rd.result);
+    rd.onerror=()=>rej(new Error("Foto gagal dibaca dari perangkat."));
+    rd.readAsDataURL(f)
+   });
+   const up=await api("/admin/upload",{method:"POST",body:JSON.stringify({filename:f.name,data})});
+   if(!up.url)throw new Error("Server tidak mengirim alamat foto setelah upload.");
+   image=up.url;
+  }
+  msg("saveMsg","2/2 Menyimpan data produk...");
+  const packages=[...$("packages").querySelectorAll(".packageLine")].map(x=>({
+   name:x.querySelector(".pname").value.trim(),
+   price:Number(x.querySelector(".pprice").value||0),
+   note:x.querySelector(".pnote").value.trim()
+  })).filter(x=>x.name);
+  const id=$("pid").value||$("name").value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  if(!id)throw new Error("Nama produk belum valid. Periksa nama produk.");
+  const p={id,name:$("name").value.trim(),category:$("category").value.trim(),description:$("description").value.trim(),image,featured:$("featured").checked,published:$("published").checked,packages};
+  const next=products.filter(x=>x.id!==id);
+  next.push(p);
+  await api("/admin/products",{method:"PUT",body:JSON.stringify({products:next})});
+  products=next;
+  msg("saveMsg","Produk berhasil disimpan.","success");
+  showDashboard();
+ }catch(err){
+  msg("saveMsg",err.message||"Terjadi kesalahan saat menyimpan produk.","error");
+ }finally{
+  if(saveButton){saveButton.disabled=false;saveButton.textContent="Simpan produk";}
+ }
+}
+$("deleteBtn").onclick=async()=>{const id=$("pid").value;if(!id||!confirm("Hapus produk ini?"))return;try{const next=products.filter(p=>p.id!==id);await api("/admin/products",{method:"PUT",body:JSON.stringify({products:next})});products=next;showDashboard()}catch(e){msg("saveMsg",e.message,"error")}};
+$("settingsForm").onsubmit=async e=>{e.preventDefault();msg("settingsMsg","Menyimpan...");try{const next={...settings,tagline:$("tagline").value,whatsapp:$("whatsapp").value,telegram:$("telegram").value,heroTitle:$("heroTitle").value,heroText:$("heroText").value,announcement:$("announcement").value};await api("/admin/settings",{method:"PUT",body:JSON.stringify({settings:next})});settings=next;msg("settingsMsg","Tersimpan.","success")}catch(err){msg("settingsMsg",err.message,"error")}};
+load();
+</script></body></html>
