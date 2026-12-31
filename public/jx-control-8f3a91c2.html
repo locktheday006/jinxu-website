@@ -12,7 +12,7 @@ let products=[],settings={},editingImage="";const $=id=>document.getElementById(
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),60000);
  try{
-  const r=await fetch("/api"+path,{...opts,signal:controller.signal,headers:{"Content-Type":"application/json",...(opts.headers||{})}});
+  const headers={...(opts.headers||{})};if(!(opts.body instanceof FormData)&&!headers["Content-Type"])headers["Content-Type"]="application/json";const r=await fetch("/api"+path,{...opts,signal:controller.signal,headers});
   let d={};try{d=await r.json()}catch{}
   if(!r.ok)throw new Error(d.error||`Permintaan gagal (HTTP ${r.status})`);
   return d;
@@ -41,13 +41,9 @@ $("productForm").onsubmit=async e=>{
   if(f){
    if(f.size>1.5*1024*1024)throw new Error("Ukuran foto melebihi 1.5 MB. Kompres foto lalu coba lagi.");
    msg("saveMsg","1/2 Mengunggah foto produk...");
-   const data=await new Promise((res,rej)=>{
-    const rd=new FileReader();
-    rd.onload=()=>res(rd.result);
-    rd.onerror=()=>rej(new Error("Foto gagal dibaca dari perangkat."));
-    rd.readAsDataURL(f)
-   });
-   const up=await api("/admin/upload",{method:"POST",body:JSON.stringify({filename:f.name,data})});
+   const form=new FormData();
+   form.append("file",f,f.name);
+   const up=await api("/admin/upload",{method:"POST",body:form});
    if(!up.url)throw new Error("Server tidak mengirim alamat foto setelah upload.");
    image=up.url;
   }
