@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+  <title id="title">JINXU DIGITAL</title>
+  <desc id="desc">Premium metallic silver and champagne gold JINXU DIGITAL wordmark with an elegant arc and tagline.</desc>
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.24" stop-color="#cfd5dc"/>
+      <stop offset="0.48" stop-color="#7e8995"/>
+      <stop offset="0.7" stop-color="#eef1f4"/>
+      <stop offset="1" stop-color="#9ca7b2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8e6b36"/>
+      <stop offset="0.48" stop-color="#f4d69a"/>
+      <stop offset="1" stop-color="#a77b3e"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" filter="url(#softGlow)">
+    <path d="M330 145 C510 30 1090 30 1270 145"/>
+    <path d="M690 112 C790 72 810 72 910 112" stroke-width="2" opacity=".7"/>
+  </g>
+  <text x="800" y="310" text-anchor="middle"
+        font-family="Montserrat, Arial, sans-serif" font-size="164" font-weight="800"
+        letter-spacing="13" fill="url(#silver)">JINXU</text>
+  <text x="800" y="390" text-anchor="middle"
+        font-family="Montserrat, Arial, sans-serif" font-size="48" font-weight="600"
+        letter-spacing="18" fill="url(#gold)">DIGITAL</text>
+  <path d="M500 425 H1100" stroke="url(#gold)" stroke-width="2" opacity=".8"/>
+  <text x="800" y="475" text-anchor="middle"
+        font-family="Montserrat, Arial, sans-serif" font-size="25" font-weight="400"
+        letter-spacing="4" fill="#aab3bd">AKSES HIBURAN &amp; PRODUKTIVITAS DALAM SATU TEMPAT</text>
+</svg>
