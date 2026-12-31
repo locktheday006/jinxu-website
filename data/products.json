@@ -1,0 +1,55 @@
+[
+  {
+    "id": "netflix-premium",
+    "name": "Netflix Premium",
+    "category": "Streaming",
+    "description": "Nikmati film dan serial favorit dengan pilihan paket yang sesuai kebutuhan.",
+    "image": "",
+    "featured": true,
+    "published": true,
+    "packages": [
+      {
+        "name": "1 Bulan",
+        "price": 43000,
+        "note": "Paket contoh"
+      },
+      {
+        "name": "3 Bulan",
+        "price": 120000,
+        "note": "Paket contoh"
+      }
+    ]
+  },
+  {
+    "id": "spotify-premium",
+    "name": "Spotify Premium",
+    "category": "Streaming",
+    "description": "Dengarkan musik favorit tanpa gangguan dengan Spotify Premium.",
+    "image": "",
+    "featured": true,
+    "published": true,
+    "packages": [
+      {
+        "name": "1 Bulan",
+        "price": 30000,
+        "note": "Paket contoh"
+      }
+    ]
+  },
+  {
+    "id": "canva-pro",
+    "name": "Canva Pro",
+    "category": "Produktivitas",
+    "description": "Buat desain, presentasi, dan konten kreatif dengan fitur premium.",
+    "image": "",
+    "featured": false,
+    "published": true,
+    "packages": [
+      {
+        "name": "1 Bulan",
+        "price": 25000,
+        "note": "Paket contoh"
+      }
+    ]
+  }
+]
