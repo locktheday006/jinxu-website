@@ -12,6 +12,11 @@
         "name": "Privat 1 Bulan",
         "price": 43000,
         "note": ""
+      },
+      {
+        "name": "Sharing 1 Bulan",
+        "price": 30000,
+        "note": ""
       }
     ]
   }
