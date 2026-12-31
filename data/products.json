@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "netflix-premium",
+    "name": "NETFLIX PREMIUM",
+    "category": "Streaming",
+    "description": "Nikmati pengalaman menonton film, serial, dan tayangan favorit dengan lebih nyaman. Temukan berbagai hiburan menarik dari berbagai genre, kapan saja dan di mana saja. Pilih paket berlangganan sesuai kebutuhanmu dan nikmati hiburan tanpa batas bersama JINXU DIGITAL.",
+    "image": "/assets/products/1798719141866-1000066224.jpg.jpg",
+    "featured": true,
+    "published": true,
+    "packages": [
+      {
+        "name": "Privat 1 Bulan",
+        "price": 43000,
+        "note": ""
+      }
+    ]
+  }
+]
