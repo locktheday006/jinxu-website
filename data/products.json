@@ -1,26 +1,5 @@
 [
   {
-    "id": "netflix-premium",
-    "name": "Netflix Premium",
-    "category": "Streaming",
-    "description": "Nikmati film dan serial favorit dengan pilihan paket yang sesuai kebutuhan.",
-    "image": "",
-    "featured": true,
-    "published": true,
-    "packages": [
-      {
-        "name": "1 Bulan",
-        "price": 43000,
-        "note": "Paket contoh"
-      },
-      {
-        "name": "3 Bulan",
-        "price": 120000,
-        "note": "Paket contoh"
-      }
-    ]
-  },
-  {
     "id": "spotify-premium",
     "name": "Spotify Premium",
     "category": "Streaming",
@@ -48,6 +27,27 @@
       {
         "name": "1 Bulan",
         "price": 25000,
+        "note": "Paket contoh"
+      }
+    ]
+  },
+  {
+    "id": "netflix-premium",
+    "name": "Netflix Premium",
+    "category": "Streaming",
+    "description": "Nikmati film dan serial favorit dengan pilihan paket yang sesuai kebutuhan.",
+    "image": "/assets/products/1798715356009-1000064821.jpg.jpg",
+    "featured": true,
+    "published": true,
+    "packages": [
+      {
+        "name": "1 Bulan",
+        "price": 43000,
+        "note": "Paket contoh"
+      },
+      {
+        "name": "3 Bulan",
+        "price": 120000,
         "note": "Paket contoh"
       }
     ]
