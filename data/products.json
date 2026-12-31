@@ -19,5 +19,21 @@
         "note": ""
       }
     ]
+  },
+  {
+    "id": "spotify-premium",
+    "name": "SPOTIFY PREMIUM",
+    "category": "Music",
+    "description": "Nikmati pengalaman mendengarkan musik lebih maksimal dengan Spotify Premium! Dengarkan jutaan lagu dan podcast favorit tanpa gangguan iklan, nikmati kualitas audio lebih baik, serta download musik untuk didengarkan secara offline. Cocok untuk menemani aktivitas sehari-hari, kapan saja dan di mana saja.\n\n✨ Keunggulan:\n- Bebas iklan saat mendengarkan musik.\n- Bisa skip lagu tanpa batas.\n- Download lagu untuk diputar offline.\n- Kualitas audio lebih tinggi.\n- Putar lagu sesuai keinginan.\n- Nikmati musik favorit dengan lebih nyaman.\nJINXU DIGITAL — Kebutuhan digital jadi lebih mudah!",
+    "image": "/assets/products/1798720277791-1000066223.jpg.jpg",
+    "featured": true,
+    "published": true,
+    "packages": [
+      {
+        "name": "Spotify Premium 1 Bulan",
+        "price": 40000,
+        "note": ""
+      }
+    ]
   }
 ]
