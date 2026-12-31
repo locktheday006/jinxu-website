@@ -1,21 +1,5 @@
 [
   {
-    "id": "canva-pro",
-    "name": "Canva Pro",
-    "category": "Produktivitas",
-    "description": "Buat desain, presentasi, dan konten kreatif dengan fitur premium.",
-    "image": "",
-    "featured": false,
-    "published": true,
-    "packages": [
-      {
-        "name": "1 Bulan",
-        "price": 25000,
-        "note": "Paket contoh"
-      }
-    ]
-  },
-  {
     "id": "netflix-premium",
     "name": "Netflix Premium",
     "category": "Streaming",
